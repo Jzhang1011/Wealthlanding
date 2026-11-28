@@ -43,9 +43,13 @@ assert "/travel/airlines/status-calculator.html" in hrefs
 assert labels["/travel/airlines/status-calculator.html"] == "Is airline status worth the cost?"
 assert "/tools/credit-card/" in hrefs
 assert labels["/tools/credit-card/"] == "Maximize spending with the right card"
-# Retirement scenario lab stays in the regular catalog; the page itself is not removed.
+# Retirement scenario lab stays on the hub (as a hub_extra card) even though it
+# is no longer in the Tools dropdown Popular column.
+assert "/Retirement-simulator/retirement_scenario_lab.html" not in nav_hrefs
 assert "/Retirement-simulator/retirement_scenario_lab.html" in hrefs
 assert labels["/Retirement-simulator/retirement_scenario_lab.html"] == "Test your retirement plan"
+assert "/tools/credit-card/" in nav_hrefs
+assert nav_hrefs.count("/tools/credit-card/") == 1
 
 # Hub-only extras remain listed
 extra = ss.tools_section(cfg).get("hub_extra", [])

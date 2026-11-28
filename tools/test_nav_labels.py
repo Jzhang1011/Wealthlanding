@@ -20,7 +20,6 @@ EXPECTED_TOOLS = {
     "/tools/debt_payoff_calculator.html": "Plan a faster debt payoff",
     "/tools/compound_interest_calculator.html": "See how savings could grow",
     "/Retirement-simulator/OptimizeRoth.html": "Compare Roth conversion strategies",
-    "/Retirement-simulator/retirement_scenario_lab.html": "Test your retirement plan",
     "/investment/real_estate_vs_stocks_model.html": "Compare property and stock returns",
     "/travel/airlines/status-calculator.html": "Is airline status worth the cost?",
 }
@@ -104,6 +103,16 @@ for item in collect_links(tools):
     assert exists(item["href"]), item["href"]
     for bad in BANNED:
         assert bad not in item["label"], item
+tool_hrefs = [item["href"] for item in collect_links(tools)]
+assert tool_hrefs.count("/tools/credit-card/") == 1, tool_hrefs
+assert "/Retirement-simulator/retirement_scenario_lab.html" not in tool_hrefs
+# Retirement dropdown and footer still list the scenario lab
+ret = next(s for s in cfg["sections"] if s["id"] == "retirement")
+assert any(
+    item["href"] == "/Retirement-simulator/retirement_scenario_lab.html"
+    and item["label"] == "Test your retirement plan"
+    for item in collect_links(ret)
+)
 
 # Blogs dropdown: only real hubs
 blog_items = collect_links(blogs) + [{"href": blogs["hub"], "label": blogs["label"]}]
@@ -149,6 +158,8 @@ assert "Open Travel" not in sh
 assert 'href="/travel/"' in sh or "/travel/airlines/" in sh  # travel still linked from the combined card
 footer = ss.footer_links_html(cfg)
 assert "Money &amp; Lifestyle" in footer or "Money & Lifestyle" in footer
+assert 'href="/Retirement-simulator/retirement_scenario_lab.html">Test your retirement plan</a>' in footer
+assert footer.count("/tools/credit-card/") == 1
 assert "Plan by age" in footer or "Plan by age: 45" in footer
 assert "/plan-by-age/" in footer
 assert "/plan-by-age/45-49/" in footer

@@ -186,7 +186,7 @@ def footer_links_html(cfg):
     tools = []
     for s in cfg["sections"]:
         if s["id"] == "tools":
-            tools = s["start"] + s["popular"][:2]
+            tools = s.get("footer_tools") or (s["start"] + s["popular"][:2])
     tool_items = "".join(f'<li><a href="{esc(l["href"])}">{esc(l["label"])}</a></li>' for l in tools)
     cols.append(f'<div class="wl-fl-col"><h4>Popular tools</h4><ul>{tool_items}</ul></div>')
     learn = cfg["learn"]
