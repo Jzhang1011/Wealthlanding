@@ -211,6 +211,80 @@ def apply_footer_links(text, block):
     return text[: m.start()] + m.group(1) + wrapped + m.group(3) + text[m.end():]
 
 
+
+# ---------------------------------------------------------------- tools hub catalog
+
+TOOL_SWATCHES = {
+    "red": ("bg-red-100", "text-red-600"),
+    "blue": ("bg-blue-100", "text-blue-600"),
+    "emerald": ("bg-emerald-100", "text-brand-600"),
+    "indigo": ("bg-indigo-100", "text-indigo-600"),
+    "green": ("bg-green-100", "text-green-600"),
+    "sky": ("bg-sky-100", "text-sky-600"),
+    "orange": ("bg-orange-100", "text-orange-600"),
+}
+TOOL_FILTER_ORDER = ("debt", "investing", "spending", "travel", "retirement")
+
+
+def tools_section(cfg):
+    return next(s for s in cfg["sections"] if s["id"] == "tools")
+
+
+def tools_nav_items(cfg):
+    """Tools dropdown entries (Start here + Popular), in menu order."""
+    tools = tools_section(cfg)
+    return list(tools.get("start", [])) + list(tools.get("popular", []))
+
+
+def tools_catalog_items(cfg):
+    """Hub cards: every Tools-menu item, then hub-only extras, de-duplicated."""
+    tools = tools_section(cfg)
+    seen = set()
+    items = []
+    for item in tools_nav_items(cfg) + list(tools.get("hub_extra", [])):
+        href = item["href"]
+        if href in seen:
+            continue
+        seen.add(href)
+        items.append(item)
+    return items
+
+
+def tools_catalog_html(cfg):
+    items = tools_catalog_items(cfg)
+    used = {item.get("category") for item in items}
+    buttons = [
+        '<button class="filter-btn active px-6 py-2 rounded-full border border-gray-300 bg-white font-medium" data-filter="all">All Tools</button>'
+    ]
+    for cat in TOOL_FILTER_ORDER:
+        if cat in used:
+            buttons.append(
+                f'<button class="filter-btn px-6 py-2 rounded-full border border-gray-300 bg-white font-medium" data-filter="{esc(cat)}">{esc(cat.title())}</button>'
+            )
+    cards = []
+    for item in items:
+        cat = item.get("category") or "tools"
+        bg, fg = TOOL_SWATCHES.get(item.get("swatch"), TOOL_SWATCHES["emerald"])
+        icon = item.get("icon") or "fa-calculator"
+        blurb = item.get("blurb") or ""
+        cards.append(
+            f'<a href="{esc(item["href"])}" class="tool-card p-6 group" data-category="{esc(cat)}">'
+            f'<div class="flex justify-between mb-4"><div class="w-12 h-12 rounded-xl {bg} {fg} flex items-center justify-center">'
+            f'<i class="fa-solid {esc(icon)}"></i></div>'
+            f'<span class="text-xs font-bold uppercase text-gray-400 bg-gray-100 px-2 py-1 rounded">{esc(cat.title())}</span></div>'
+            f'<h3 class="text-xl font-bold text-navy-900 mb-2 group-hover:text-brand-600">{esc(item["label"])}</h3>'
+            f'<p class="text-gray-600 text-sm flex-grow mb-6">{esc(blurb)}</p>'
+            f'<div class="text-brand-600 font-semibold text-sm">Launch Tool →</div></a>'
+        )
+    return (
+        '<div class="flex flex-wrap justify-center gap-3 mb-12">\n        '
+        + "\n        ".join(buttons)
+        + '\n      </div>\n      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative" id="tool-grid">\n        '
+        + "\n        ".join(cards)
+        + "\n      </div>"
+    )
+
+
 # ---------------------------------------------------------------- breadcrumbs
 
 def trail_for(page, cfg, pages):
@@ -1030,6 +1104,8 @@ def build(check=False, guide_pages=()):
         elif page.url in sec_by_hub and not generated:
             sec = sec_by_hub[page.url]
             if sec["id"] == "tools":
+                t = replace_block(text, "tool-catalog", tools_catalog_html(cfg), [r'<div class="flex flex-wrap justify-center gap-3 mb-12">', r'id="tool-grid"'])
+                text = t or text
                 t = replace_block(text, "start-here", goals_html(cfg, "tools", "Tools and guides by goal"), [r"<wealthlanding-footer"])
             else:
                 t = replace_block(text, "start-here", routes_html(sec, pages), [r"</section>"], after=True)
