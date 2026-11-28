@@ -11,6 +11,7 @@ From components/site-map/site-map.json (see tools/site_structure.py):
   wl:breadcrumb     breadcrumb trail plus BreadcrumbList JSON-LD on articles and tools
   wl:next-steps     "Keep going" links on articles and tools without a guide
   wl:start-here     goal grid on the homepage and section routes on hub pages
+  wl:tool-catalog   filter buttons and tool cards on /tools/, from the Tools section in site-map.json
   components/header-nav.html, the header.js fallback, and the Money, Real estate
   and Travel hub pages are generated in full.
   search/search-index.json and search/index.html  site search index and results page

@@ -1,5 +1,5 @@
 {
-  "_note": "Single source for site sections. Edit here, then run: python3 tools/build_site_blocks.py. It rebuilds the header menu, the plain-HTML footer links on every page, breadcrumbs, 'keep going' blocks, the homepage Start here grid, and the Money, Real estate and Travel hub pages.",
+  "_note": "Single source for site sections. Edit here, then run: python3 tools/build_site_blocks.py. It rebuilds the header menu, the plain-HTML footer links on every page, breadcrumbs, 'keep going' blocks, the homepage Start here grid, the Tools hub catalog, and the Money, Real estate and Travel hub pages.",
   "sections": [
     {
       "id": "retirement",
@@ -759,37 +759,95 @@
       "start": [
         {
           "href": "/tools/health-plan-compare/",
-          "label": "Find your lowest-cost health plan"
+          "label": "Find your lowest-cost health plan",
+          "blurb": "Compare PPO, HMO and HDHP costs and find the break-even spending.",
+          "category": "spending",
+          "icon": "fa-notes-medical",
+          "swatch": "emerald"
         },
         {
           "href": "/tools/debt_payoff_calculator.html",
-          "label": "Plan a faster debt payoff"
+          "label": "Plan a faster debt payoff",
+          "blurb": "Compare Snowball and Avalanche methods.",
+          "category": "debt",
+          "icon": "fa-fire",
+          "swatch": "red"
         },
         {
           "href": "/tools/compound_interest_calculator.html",
-          "label": "See how savings could grow"
+          "label": "See how savings could grow",
+          "blurb": "Model how early investments multiply.",
+          "category": "investing",
+          "icon": "fa-chart-line",
+          "swatch": "blue"
         },
         {
           "href": "/tools/credit-card/",
-          "label": "Maximize spending with the right card"
+          "label": "Maximize spending with the right card",
+          "blurb": "Route spending to the best rewards card.",
+          "category": "spending",
+          "icon": "fa-credit-card",
+          "swatch": "emerald"
         }
       ],
       "popular": [
         {
           "href": "/Retirement-simulator/OptimizeRoth.html",
-          "label": "Compare Roth conversion strategies"
+          "label": "Compare Roth conversion strategies",
+          "blurb": "Test conversion windows and outcomes.",
+          "category": "retirement",
+          "icon": "fa-umbrella-beach",
+          "swatch": "green"
         },
         {
           "href": "/Retirement-simulator/retirement_scenario_lab.html",
-          "label": "Test your retirement plan"
+          "label": "Test your retirement plan",
+          "blurb": "Change one assumption at a time and see how the plan holds up.",
+          "category": "retirement",
+          "icon": "fa-sliders",
+          "swatch": "green"
         },
         {
           "href": "/investment/real_estate_vs_stocks_model.html",
-          "label": "Compare property and stock returns"
+          "label": "Compare property and stock returns",
+          "blurb": "Compare ownership vs diversified equity.",
+          "category": "investing",
+          "icon": "fa-house",
+          "swatch": "indigo"
         },
         {
           "href": "/travel/airlines/status-calculator.html",
-          "label": "Is airline status worth the cost?"
+          "label": "Is airline status worth the cost?",
+          "blurb": "See whether elite perks pay back more than they cost you.",
+          "category": "travel",
+          "icon": "fa-plane",
+          "swatch": "emerald"
+        }
+      ],
+      "hub_extra": [
+        {
+          "href": "/investment/dividend-screener.html",
+          "label": "Screen U.S. dividend stocks",
+          "blurb": "Filter US dividend payers by yield, payout ratio, cash flow, history, and growth.",
+          "category": "investing",
+          "icon": "fa-coins",
+          "swatch": "emerald"
+        },
+        {
+          "href": "/Retirement-simulator/overseas_retirement_hub.html",
+          "label": "Explore overseas retirement destinations",
+          "blurb": "Lifestyle and cost directory abroad.",
+          "category": "retirement",
+          "icon": "fa-globe",
+          "swatch": "sky"
+        },
+        {
+          "href": "/Retirement-simulator/UScitymatcher.html",
+          "label": "Find a U.S. city that fits retirement",
+          "blurb": "Match preferences to U.S. cities.",
+          "category": "retirement",
+          "icon": "fa-map-location-dot",
+          "swatch": "orange"
         }
       ],
       "groups": [
