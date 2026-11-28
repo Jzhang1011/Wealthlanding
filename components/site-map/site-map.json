@@ -800,14 +800,6 @@
           "swatch": "green"
         },
         {
-          "href": "/Retirement-simulator/retirement_scenario_lab.html",
-          "label": "Test your retirement plan",
-          "blurb": "Change one assumption at a time and see how the plan holds up.",
-          "category": "retirement",
-          "icon": "fa-sliders",
-          "swatch": "green"
-        },
-        {
           "href": "/investment/real_estate_vs_stocks_model.html",
           "label": "Compare property and stock returns",
           "blurb": "Compare ownership vs diversified equity.",
@@ -824,7 +816,41 @@
           "swatch": "emerald"
         }
       ],
+      "footer_tools": [
+        {
+          "href": "/tools/health-plan-compare/",
+          "label": "Find your lowest-cost health plan"
+        },
+        {
+          "href": "/tools/debt_payoff_calculator.html",
+          "label": "Plan a faster debt payoff"
+        },
+        {
+          "href": "/tools/compound_interest_calculator.html",
+          "label": "See how savings could grow"
+        },
+        {
+          "href": "/tools/credit-card/",
+          "label": "Maximize spending with the right card"
+        },
+        {
+          "href": "/Retirement-simulator/OptimizeRoth.html",
+          "label": "Compare Roth conversion strategies"
+        },
+        {
+          "href": "/Retirement-simulator/retirement_scenario_lab.html",
+          "label": "Test your retirement plan"
+        }
+      ],
       "hub_extra": [
+        {
+          "href": "/Retirement-simulator/retirement_scenario_lab.html",
+          "label": "Test your retirement plan",
+          "blurb": "Change one assumption at a time and see how the plan holds up.",
+          "category": "retirement",
+          "icon": "fa-sliders",
+          "swatch": "green"
+        },
         {
           "href": "/investment/dividend-screener.html",
           "label": "Screen U.S. dividend stocks",
