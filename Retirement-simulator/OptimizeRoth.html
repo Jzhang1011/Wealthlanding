@@ -1124,6 +1124,7 @@
               <option value="none">N/A (No Social Security)</option>
             </select>
           </div>
+          <div class="field"><label>Annual Salary (W-2, Before Retirement)</label><input id="w2Income" type="number" value="220000"></div>
         </div>
       </div>
 
@@ -1335,11 +1336,12 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Age</th><th>Mode</th><th>W-2</th><th>SS Taxable</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
+                <tr><th>Age</th><th>Mode</th><th>Taxable W-2</th><th>SS Taxable</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
               </thead>
               <tbody id="roadmapBody"></tbody>
             </table>
           </div>
+          <p style="margin:.75rem 0 0;font-size:.8rem;color:#64748b;">W-2 shows taxable wages: gross salary less a $49,000 pre-tax deduction allowance, growing with the salary-escalation assumption. Change the salary in Step 1 — it now comes from your saved onboarding income when present.</p>
         </div>
       </div>
 
@@ -1477,6 +1479,8 @@
           if (income.socialSecurityIncome === 0) {
             document.getElementById('ssClaimAgeSelect').value = 'none';
           }
+
+          if (income.currentHouseholdIncome !== undefined && income.currentHouseholdIncome !== null) document.getElementById('w2Income').value = income.currentHouseholdIncome;
 
           if (finances.traditionalBalance !== undefined) document.getElementById('pretax').value = finances.traditionalBalance;
           if (finances.rothBalance !== undefined) document.getElementById('roth').value = finances.rothBalance;
@@ -1750,7 +1754,7 @@
         ptS: n('partTimeStartAge'),
         ptE: n('partTimeEndAge'),
         savings: n('annualSavings'),
-        w2: 220000,
+        w2: n('w2Income'),
         cashYield: n('cashYieldPct')/100,
         residenceState: v('residenceState','VA'),
         stateRate: n('stateTaxRate')/100,
@@ -2524,8 +2528,8 @@
 window.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-owned-by="onboarding"]').forEach(function(el){var f=el.closest('.field');if(f)f.classList.add('imported-field');});
   if(window.RetirementOS){
-    var os=RetirementOS.load(),i=(os.profile||{}).identity||{},f=(os.profile||{}).finances||{},v=os.vision||{};
-    var map={currentAge:i.currentAge,retireAge:i.targetRetirementAge,pretax:f.traditionalBalance,roth:f.rothBalance,brokerage:f.brokerageBalance,cash:f.cashReserve,annualSavings:f.annualSavings,annualSpend:v.monthlyRetirementSpending?Number(v.monthlyRetirementSpending)*12:null};
+    var os=RetirementOS.load(),i=(os.profile||{}).identity||{},f=(os.profile||{}).finances||{},v=os.vision||{},inc=(os.profile||{}).income||{};
+    var map={currentAge:i.currentAge,retireAge:i.targetRetirementAge,pretax:f.traditionalBalance,roth:f.rothBalance,brokerage:f.brokerageBalance,cash:f.cashReserve,annualSavings:f.annualSavings,annualSpend:v.monthlyRetirementSpending?Number(v.monthlyRetirementSpending)*12:null,w2Income:inc.currentHouseholdIncome};
     Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&map[id]!==undefined&&map[id]!==null)el.value=map[id];});
     var state=document.getElementById('residenceState');if(state&&i.currentState)state.value=i.currentState;
   }
