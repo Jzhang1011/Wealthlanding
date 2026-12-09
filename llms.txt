@@ -1,0 +1,42 @@
+# WealthLanding
+
+> WealthLanding is a personal finance site for people in their building years (roughly ages 25-65): retirement strategy, tax-smart saving, credit-card rewards, housing, and money decisions explained in plain English, with interactive tools that model your own numbers. Educational content only, not personalized investment, tax, legal, or insurance advice.
+
+## Start here
+
+- [Home](https://www.wealthlanding.com/): the latest articles and tools.
+- [All articles](https://www.wealthlanding.com/blogs/): the full article index, by topic.
+- [Plan by age](https://www.wealthlanding.com/plan-by-age/): what to do at 45-49, 50-54, 55-59, 60-62, and 63-65.
+- [Retirement Confidence: 7 Principles](https://www.wealthlanding.com/retirement-confidence/): the seven principles behind the retirement tools, including Tax Box Allocation and Withdrawal Sequence.
+- [Tools](https://www.wealthlanding.com/tools/): every interactive calculator and planner.
+
+## Interactive tools
+
+- [Retirement Financial Strategy: Roth conversion optimizer](https://www.wealthlanding.com/Retirement-simulator/OptimizeRoth.html): compare Roth conversion strategies (maximum legacy, lowest lifetime tax, highest cash flow, balanced) from your retirement profile; year-by-year roadmap, Social Security claiming comparison, and a 300-scenario market simulation.
+- [Standalone Roth conversion simulator](https://www.wealthlanding.com/Retirement-simulator/OptimizeRothStandalone.html): the same optimizer with every input entered manually and nothing imported from the Retirement Blueprint.
+- [Retirement Scenario Lab](https://www.wealthlanding.com/Retirement-simulator/retirement_scenario_lab.html): stress-test one retirement assumption at a time.
+- [Credit Card Annual Benefits Planner](https://www.wealthlanding.com/tools/credit-card/): turn annual spending into unlocked card benefits; per-card panels with earn toggles.
+- [Health Plan Compare](https://www.wealthlanding.com/tools/health-plan-compare/): find your lowest-cost health plan.
+- [Debt Payoff Calculator](https://www.wealthlanding.com/tools/debt_payoff_calculator.html): plan a faster debt payoff.
+- [Compound Interest Calculator](https://www.wealthlanding.com/tools/compound_interest_calculator.html): see how savings could grow.
+
+## Retirement principles
+
+- [Principle 06: Tax Box Allocation](https://www.wealthlanding.com/retirement-confidence/tax-box-allocation/): traditional vs. Roth, building a tax-smart retirement portfolio.
+- [Principle 07: Withdrawal Sequence](https://www.wealthlanding.com/retirement-confidence/withdrawal-sequence/): which account to spend first.
+- [Social Security Timing](https://www.wealthlanding.com/retirement-confidence/social-security-timing/)
+- [The Medicare Gap](https://www.wealthlanding.com/retirement-confidence/medicare-gap/)
+- [Savings Priority Pyramid](https://www.wealthlanding.com/retirement-confidence/savings-priority-pyramid/)
+
+## Recent articles
+
+- [One Birthday Short of Murder](https://www.wealthlanding.com/blogs/budget_spending/one-birthday-short-of-murder.html): a 12-year-old accused of murder on the NYC subway, and the age-13 line in New York law.
+- [Australia's Inflation Isn't the World's Worst. It's the Rich World's Worst.](https://www.wealthlanding.com/blogs/budget_spending/australia-inflation-rich-world-worst.html): the rich-world inflation ranking, RBA vs. Fed.
+- [The Buyer's Market With No Buyers](https://www.wealthlanding.com/blogs/real_estate/buyers-market-with-no-buyers.html): Redfin's record buyer-seller gap.
+- [Last Christmas Isn't Paid For Yet — and This One's Already on the Card](https://www.wealthlanding.com/blogs/budget_spending/last-christmas-isnt-paid-for-yet.html): holiday debt.
+- [Richer on Paper, Behind on the Bill](https://www.wealthlanding.com/blogs/budget_spending/richer-on-paper-behind-on-the-bill.html): the Fed's Survey of Consumer Finances — wealth up at the top, down at the bottom.
+- [Car Insurance After COVID](https://www.wealthlanding.com/blogs/budget_spending/car-insurance-after-covid.html): why premiums rose.
+
+## Full index
+
+- [Sitemap](https://www.wealthlanding.com/sitemap.xml): every page on the site.
