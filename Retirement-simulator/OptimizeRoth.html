@@ -1634,7 +1634,7 @@
       renderPriorityContext();
       updateSelectedDecision();
     }
-    function selectFrontierStrategy(id){selectedFrontierStrategy=id;renderFrontier();applySelectedToDetailedModel();}
+    function selectFrontierStrategy(id){selectedFrontierStrategy=id;renderFrontier();applySelectedToDetailedModel();render();}
     function applySelectedToDetailedModel(){
       const def=STRATEGY_LIBRARY[selectedFrontierStrategy]; if(!def)return;
       document.getElementById('planningObjective').value=def.input.objective;
@@ -2524,6 +2524,13 @@
     loadBlueprintDecisionContext();
     recommendedFrontierStrategy=chooseRecommendedStrategy();
     selectedFrontierStrategy=recommendedFrontierStrategy;
+    /* Sync the detailed model to the selected strategy on first load, so the
+       roadmap and sensitivity table describe the same plan as the strategy panel.
+       A Blueprint life path (Global Expat / Strategic U.S. Move) sets the preset
+       just above; keep it — the location choice outranks the strategy preset. */
+    const blueprintPreset=document.getElementById('strategyPreset').value;
+    applySelectedToDetailedModel();
+    if(blueprintPreset==='abroad'||blueprintPreset==='taxfree_state') document.getElementById('strategyPreset').value=blueprintPreset;
     /* The Advanced drawer repeats some Planning Assumptions fields. The copies carry
        "<id>-adv" ids with data-mirror="<id>" and stay in sync with the primary field,
        so either control can be edited and the model always reads the primary id. */

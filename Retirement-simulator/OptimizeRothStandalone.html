@@ -1546,7 +1546,7 @@
       renderPriorityContext();
       updateSelectedDecision();
     }
-    function selectFrontierStrategy(id){selectedFrontierStrategy=id;renderFrontier();applySelectedToDetailedModel();}
+    function selectFrontierStrategy(id){selectedFrontierStrategy=id;renderFrontier();applySelectedToDetailedModel();render();}
     function applySelectedToDetailedModel(){
       const def=STRATEGY_LIBRARY[selectedFrontierStrategy]; if(!def)return;
       document.getElementById('planningObjective').value=def.input.objective;
@@ -2444,6 +2444,9 @@
     (function(){ var rs=document.getElementById('residenceState'); if(rs) rs.addEventListener('change', syncStateRate); })();
     recommendedFrontierStrategy=chooseRecommendedStrategy();
     selectedFrontierStrategy=recommendedFrontierStrategy;
+    /* Sync the detailed model to the selected strategy on first load, so the
+       roadmap and sensitivity table describe the same plan as the strategy panel. */
+    applySelectedToDetailedModel();
     /* The Advanced drawer repeats some Planning Assumptions fields. The copies carry
        "<id>-adv" ids with data-mirror="<id>" and stay in sync with the primary field,
        so either control can be edited and the model always reads the primary id. */
