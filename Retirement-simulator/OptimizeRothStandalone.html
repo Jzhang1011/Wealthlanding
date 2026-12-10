@@ -1120,7 +1120,8 @@
             </select>
           </div>
           <div class="field"><label>Annual Salary (W-2, Before Retirement)</label><input id="w2Income" type="number" value="220000"></div>
-          <div class="field"><label>Monthly Social Security at Full Retirement Age</label><input id="ssMonthly" type="number" value="4000"></div>
+          <div class="field"><label>Monthly Social Security at Full Retirement Age (today's dollars)</label><input id="ssMonthly" type="number" value="4000"></div>
+          <div class="field"><label>Annual Pension Income in Retirement</label><input id="pensionAnnual" type="number" value="0"></div>
         </div>
       </div>
 
@@ -1332,7 +1333,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Age</th><th>Mode</th><th>Taxable W-2</th><th>SS Taxable</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
+                <tr><th>Age</th><th>Mode</th><th>Taxable W-2</th><th>SS Taxable</th><th>Pension</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
               </thead>
               <tbody id="roadmapBody"></tbody>
             </table>
@@ -1595,7 +1596,7 @@
           socialSecurityClaimAge:d.i.ssStartChoice,
           inputs:{currentAge:d.i.cur,retireAge:d.i.ret,residenceState:d.i.residenceState,
             pretax:d.i.pretax,roth:d.i.roth,brokerage:d.i.brokerage,cash:d.i.cash,
-            annualSpend:d.i.spend,annualSavings:d.i.savings,w2Income:d.i.w2,ssMonthly:d.i.ssMonthly},
+            annualSpend:d.i.spend,annualSavings:d.i.savings,w2Income:d.i.w2,ssMonthly:d.i.ssMonthly,pensionAnnual:d.i.pension},
           why:def.why, whyNot:def.whyNot, recommendationSwitches:def.switches,
           confidence:'Model-based efficient-frontier comparison',
           updatedAt:new Date().toISOString()
@@ -1610,7 +1611,7 @@
     function resetSampleInputs(){
       const set=(id,val)=>{const el=document.getElementById(id); if(el) el.value=val;};
       set('currentAge',52); set('retireAge',60); set('residenceState','VA');
-      set('ssClaimAgeSelect','67'); set('w2Income',220000); set('ssMonthly',4000);
+      set('ssClaimAgeSelect','67'); set('w2Income',220000); set('ssMonthly',4000); set('pensionAnnual',0);
       set('pretax',1200000); set('roth',150000); set('brokerage',250000); set('cash',100000);
       set('annualSpend',90000); set('annualSavings',30000);
       syncStateRate(); // restores the VA state tax rate, then re-renders
@@ -1692,6 +1693,7 @@
         stateRate: n('stateTaxRate')/100,
         bracket: targetBr,
         ssMonthly: n('ssMonthly'),
+        pension: n('pensionAnnual'),
         ssStartChoice: v('ssClaimAgeSelect', '67')
       }
     }
@@ -1712,7 +1714,8 @@
         let i1099=(i.ptOn && age>=i.ptS && age<=i.ptE) ? i.pt : 0;
         let cashInt=cash*i.cashYield;
         let ss = (ssClaimChoice === 'none' || ssClaimChoice === 'N/A') ? 0 : ssAnnual(age, Number(ssClaimChoice), i.ssMonthly, i.infl, i.cur);
-        let nonSS=taxW2+i1099+cashInt;
+        let pension = ret ? i.pension : 0;
+        let nonSS=taxW2+i1099+cashInt+pension;
 
         // Determine active location and state tax rate dynamically
         let isPostMove = age >= i.moveTaxFreeAge;
@@ -1785,7 +1788,7 @@
 
         let totalMedical = baseMedicare + irm.annual + ltcSpend;
         let spend = livingSpend + collegeSpend + totalMedical + mortgageSpend;
-        let inflows=taxW2+i1099+cashInt+ss+rmd;
+        let inflows=taxW2+i1099+cashInt+ss+pension+rmd;
         let uses=spend+tx.total;
         let net=inflows-uses;
         let shortfall=0;
@@ -1828,7 +1831,7 @@
 
         pretax=Math.max(0,pretaxG); broker=Math.max(0,brokerG); cash=Math.max(0,cashG); roth=Math.max(0,rothG);
         rows.push({
-          age,taxW2,i1099,ss,conv,rothContrib,rothAdd:conv+rothContrib,rmd,
+          age,taxW2,i1099,ss,pension,conv,rothContrib,rothAdd:conv+rothContrib,rmd,
           livingSpend,collegeSpend,ltcSpend,totalMedical,mortgageSpend,
           fed:tx.federal,ordinaryTax:tx.ordinaryTax,ltcgTax:tx.ltcgTax,niit:tx.niit,
           state:tx.state,totalTax:tx.total,spend,shortfall,pretax,roth,broker,cash,liquid:broker+cash,
@@ -1849,6 +1852,7 @@
           taxW2: d(r.taxW2),
           i1099: d(r.i1099),
           ss: d(r.ss),
+          pension: d(r.pension),
           conv: d(r.conv),
           rothContrib: d(r.rothContrib),
           rothAdd: d(r.rothAdd),
@@ -2347,7 +2351,7 @@
       for(const r of dispRows){
         let tr=document.createElement('tr');
         let modeLabel = i.strategyPreset==='abroad' ? 'Abroad' : (i.strategyPreset==='taxfree_state' ? '0% State' : 'U.S.');
-        tr.innerHTML=`<td>${r.age}</td><td><span class="constraint">${modeLabel}</span></td><td>${fmt.format(r.taxW2)}</td><td>${fmt.format(r.ss)}</td><td>${fmt.format(r.conv)}</td><td>${fmt.format(r.fed)}</td><td>${fmt.format(r.state)}</td><td>${fmt.format(r.totalTax)}</td><td>${bracket(r.fed)}</td>`;
+        tr.innerHTML=`<td>${r.age}</td><td><span class="constraint">${modeLabel}</span></td><td>${fmt.format(r.taxW2)}</td><td>${fmt.format(r.ss)}</td><td>${fmt.format(r.pension)}</td><td>${fmt.format(r.conv)}</td><td>${fmt.format(r.fed)}</td><td>${fmt.format(r.state)}</td><td>${fmt.format(r.totalTax)}</td><td>${bracket(r.fed)}</td>`;
         tb.appendChild(tr);
       }
 

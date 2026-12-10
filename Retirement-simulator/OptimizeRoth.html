@@ -1124,6 +1124,8 @@
               <option value="none">N/A (No Social Security)</option>
             </select>
           </div>
+          <div class="field"><label>Monthly Social Security at Full Retirement Age (today's dollars)</label><input id="ssMonthly" type="number" value="4000"></div>
+          <div class="field"><label>Annual Pension Income in Retirement</label><input id="pensionAnnual" type="number" value="0"></div>
           <div class="field"><label>Annual Salary (W-2, Before Retirement)</label><input id="w2Income" type="number" value="220000"></div>
         </div>
       </div>
@@ -1336,7 +1338,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Age</th><th>Mode</th><th>Taxable W-2</th><th>SS Taxable</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
+                <tr><th>Age</th><th>Mode</th><th>Taxable W-2</th><th>SS Taxable</th><th>Pension</th><th>Conversion</th><th>Fed Tax</th><th>State Tax</th><th>Total Tax</th><th>Bracket</th></tr>
               </thead>
               <tbody id="roadmapBody"></tbody>
             </table>
@@ -1474,13 +1476,15 @@
 
           if (identity.currentAge) document.getElementById('currentAge').value = identity.currentAge;
           if (identity.targetRetirementAge) document.getElementById('retireAge').value = identity.targetRetirementAge;
-          if (identity.currentState) document.getElementById('residenceState').value = identity.currentState;
+          if (identity.currentState) { document.getElementById('residenceState').value = identity.currentState; syncStateRate(); }
 
           if (income.socialSecurityIncome === 0) {
             document.getElementById('ssClaimAgeSelect').value = 'none';
           }
 
           if (income.currentHouseholdIncome !== undefined && income.currentHouseholdIncome !== null) document.getElementById('w2Income').value = income.currentHouseholdIncome;
+          if (income.socialSecurityIncome !== undefined && income.socialSecurityIncome !== null) document.getElementById('ssMonthly').value = Math.round(income.socialSecurityIncome/12);
+          if (income.pensionIncome !== undefined && income.pensionIncome !== null) document.getElementById('pensionAnnual').value = income.pensionIncome;
 
           if (finances.traditionalBalance !== undefined) document.getElementById('pretax').value = finances.traditionalBalance;
           if (finances.rothBalance !== undefined) document.getElementById('roth').value = finances.rothBalance;
@@ -1572,6 +1576,10 @@
     function getDiscoveryPriorities(){
       try{return JSON.parse(localStorage.getItem('RetirementDiscoverySelection')||'{}')}catch(e){return {}}
     }
+    function getOnboardingConcern(){
+      try{const p=JSON.parse(localStorage.getItem('RetirementProfile')||'{}');return (p.goals&&p.goals.primaryConcern)||null;}catch(e){return null;}
+    }
+    const ONBOARDING_CONCERN_LABELS={timing:'Retirement timing',tax:'Lifetime taxes',healthcare:'Healthcare',location:'Location',legacy:'Family legacy',unclear:'Integrated baseline'};
     function chooseRecommendedStrategy(){
       const d=getDiscoveryPriorities();
       const priorities=(d.selectedPriorities||[]).map(x=>String(x).toLowerCase());
@@ -1579,6 +1587,11 @@
       if(priorities.includes('legacy') || objective==='tax_wealth') return 'legacy';
       if(priorities.includes('cost') || priorities.includes('taxes')) return 'lowest_tax';
       if(objective==='lifestyle_freedom' || priorities.includes('travel')) return 'cashflow';
+      if(!priorities.length && !objective){
+        const c=getOnboardingConcern();
+        if(c==='tax') return 'lowest_tax';
+        if(c==='legacy') return 'legacy';
+      }
       return 'balanced';
     }
     function scenarioResult(def){
@@ -1594,9 +1607,10 @@
       const d=getDiscoveryPriorities();
       const ps=d.selectedPriorities||[];
       const wrap=document.getElementById('financialPriorityTags');
-      if(wrap) wrap.innerHTML=ps.length?ps.map((p,i)=>`<span class="priority-tag"><b>#${i+1}</b>${p}</span>`).join(''):'<span class="priority-tag">Balanced default</span>';
+      const concern=getOnboardingConcern();
+      if(wrap) wrap.innerHTML=ps.length?ps.map((p,i)=>`<span class="priority-tag"><b>#${i+1}</b>${p}</span>`).join(''):(concern?`<span class="priority-tag"><b>#1</b>${ONBOARDING_CONCERN_LABELS[concern]||concern}</span>`:'<span class="priority-tag">Balanced default</span>');
       const exp=document.getElementById('priorityExplanation');
-      if(exp) exp.textContent=ps.length?`Your priorities point first to ${STRATEGY_LIBRARY[recommendedFrontierStrategy].title}. You can still choose any efficient alternative.`:'No saved priorities were found, so Balanced Strategy is the default recommendation.';
+      if(exp) exp.textContent=ps.length?`Your priorities point first to ${STRATEGY_LIBRARY[recommendedFrontierStrategy].title}. You can still choose any efficient alternative.`:(concern?`Your onboarding priority points first to ${STRATEGY_LIBRARY[recommendedFrontierStrategy].title}. You can still choose any efficient alternative.`:'No saved priorities were found, so Balanced Strategy is the default recommendation.');
     }
     function renderFrontier(){
       recommendedFrontierStrategy=chooseRecommendedStrategy();
@@ -1759,7 +1773,8 @@
         residenceState: v('residenceState','VA'),
         stateRate: n('stateTaxRate')/100,
         bracket: targetBr,
-        ssMonthly: 4000,
+        ssMonthly: n('ssMonthly'),
+        pension: n('pensionAnnual'),
         ssStartChoice: v('ssClaimAgeSelect', '67')
       }
     }
@@ -1780,7 +1795,8 @@
         let i1099=(i.ptOn && age>=i.ptS && age<=i.ptE) ? i.pt : 0;
         let cashInt=cash*i.cashYield;
         let ss = (ssClaimChoice === 'none' || ssClaimChoice === 'N/A') ? 0 : ssAnnual(age, Number(ssClaimChoice), i.ssMonthly, i.infl, i.cur);
-        let nonSS=taxW2+i1099+cashInt;
+        let pension = ret ? i.pension : 0;
+        let nonSS=taxW2+i1099+cashInt+pension;
 
         // Determine active location and state tax rate dynamically
         let isPostMove = age >= i.moveTaxFreeAge;
@@ -1853,7 +1869,7 @@
 
         let totalMedical = baseMedicare + irm.annual + ltcSpend;
         let spend = livingSpend + collegeSpend + totalMedical + mortgageSpend;
-        let inflows=taxW2+i1099+cashInt+ss+rmd;
+        let inflows=taxW2+i1099+cashInt+ss+pension+rmd;
         let uses=spend+tx.total;
         let net=inflows-uses;
         let shortfall=0;
@@ -1896,7 +1912,7 @@
 
         pretax=Math.max(0,pretaxG); broker=Math.max(0,brokerG); cash=Math.max(0,cashG); roth=Math.max(0,rothG);
         rows.push({
-          age,taxW2,i1099,ss,conv,rothContrib,rothAdd:conv+rothContrib,rmd,
+          age,taxW2,i1099,ss,pension,conv,rothContrib,rothAdd:conv+rothContrib,rmd,
           livingSpend,collegeSpend,ltcSpend,totalMedical,mortgageSpend,
           fed:tx.federal,ordinaryTax:tx.ordinaryTax,ltcgTax:tx.ltcgTax,niit:tx.niit,
           state:tx.state,totalTax:tx.total,spend,shortfall,pretax,roth,broker,cash,liquid:broker+cash,
@@ -1917,6 +1933,7 @@
           taxW2: d(r.taxW2),
           i1099: d(r.i1099),
           ss: d(r.ss),
+          pension: d(r.pension),
           conv: d(r.conv),
           rothContrib: d(r.rothContrib),
           rothAdd: d(r.rothAdd),
@@ -2415,7 +2432,7 @@
       for(const r of dispRows){
         let tr=document.createElement('tr');
         let modeLabel = i.strategyPreset==='abroad' ? 'Abroad' : (i.strategyPreset==='taxfree_state' ? '0% State' : 'U.S.');
-        tr.innerHTML=`<td>${r.age}</td><td><span class="constraint">${modeLabel}</span></td><td>${fmt.format(r.taxW2)}</td><td>${fmt.format(r.ss)}</td><td>${fmt.format(r.conv)}</td><td>${fmt.format(r.fed)}</td><td>${fmt.format(r.state)}</td><td>${fmt.format(r.totalTax)}</td><td>${bracket(r.fed)}</td>`;
+        tr.innerHTML=`<td>${r.age}</td><td><span class="constraint">${modeLabel}</span></td><td>${fmt.format(r.taxW2)}</td><td>${fmt.format(r.ss)}</td><td>${fmt.format(r.pension)}</td><td>${fmt.format(r.conv)}</td><td>${fmt.format(r.fed)}</td><td>${fmt.format(r.state)}</td><td>${fmt.format(r.totalTax)}</td><td>${bracket(r.fed)}</td>`;
         tb.appendChild(tr);
       }
 
@@ -2529,9 +2546,9 @@ window.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-owned-by="onboarding"]').forEach(function(el){var f=el.closest('.field');if(f)f.classList.add('imported-field');});
   if(window.RetirementOS){
     var os=RetirementOS.load(),i=(os.profile||{}).identity||{},f=(os.profile||{}).finances||{},v=os.vision||{},inc=(os.profile||{}).income||{};
-    var map={currentAge:i.currentAge,retireAge:i.targetRetirementAge,pretax:f.traditionalBalance,roth:f.rothBalance,brokerage:f.brokerageBalance,cash:f.cashReserve,annualSavings:f.annualSavings,annualSpend:v.monthlyRetirementSpending?Number(v.monthlyRetirementSpending)*12:null,w2Income:inc.currentHouseholdIncome};
+    var map={currentAge:i.currentAge,retireAge:i.targetRetirementAge,pretax:f.traditionalBalance,roth:f.rothBalance,brokerage:f.brokerageBalance,cash:f.cashReserve,annualSavings:f.annualSavings,annualSpend:v.monthlyRetirementSpending?Number(v.monthlyRetirementSpending)*12:null,w2Income:inc.currentHouseholdIncome,ssMonthly:inc.socialSecurityIncome!==undefined&&inc.socialSecurityIncome!==null?Math.round(inc.socialSecurityIncome/12):undefined,pensionAnnual:inc.pensionIncome};
     Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&map[id]!==undefined&&map[id]!==null)el.value=map[id];});
-    var state=document.getElementById('residenceState');if(state&&i.currentState)state.value=i.currentState;
+    var state=document.getElementById('residenceState');if(state&&i.currentState){state.value=i.currentState;if(window.syncStateRate)syncStateRate();}
   }
 });
 </script>
