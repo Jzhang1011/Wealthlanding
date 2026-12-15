@@ -30,6 +30,26 @@
   },
   "posts": [
     {
+      "id": "year-end-money-moves",
+      "url": "/blogs/budget_spending/year-end-money-moves.html",
+      "title": "Dear Helen and Richard: Ten Money Moves Before December 31",
+      "desc": "A fictional year-end letter from an advisor to clients in their late 50s: ten moves to make before December 31, 2026, which ones truly end that day, and which can wait until April 15.",
+      "date": "December 15, 2026",
+      "year": 2026,
+      "topics": [
+        "tax-strategy",
+        "savings"
+      ],
+      "tags": [
+        "Tax Strategy",
+        "Savings"
+      ],
+      "image": "/asset/blog-covers/year-end-money-moves-card.webp",
+      "imageAlt": "A tidy wooden desk by a frosty window with a cream envelope, a green fountain pen, tortoiseshell reading glasses, a mug of tea and a sprig of evergreen on a sage linen runner",
+      "imageWidth": 720,
+      "imageHeight": 378
+    },
+    {
       "id": "car-insurance-after-covid",
       "url": "/blogs/budget_spending/car-insurance-after-covid.html",
       "title": "Why Did Car Insurance Get So Expensive After COVID \u2014 and What Can You Actually Do?",
