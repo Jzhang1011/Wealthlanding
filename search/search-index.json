@@ -33,6 +33,26 @@
       ]
     },
     {
+      "title": "Retirement Financial Strategy",
+      "url": "/Retirement-simulator/OptimizeRothStandalone.html",
+      "desc": "Standalone Roth conversion simulator: enter every input manually — age, balances, spending, salary, Social Security, returns, taxes and healthcare — with…",
+      "section": "Retirement",
+      "keywords": [
+        "⚙️ All Model Assumptions & Macro Controls",
+        "Choose the strategy that fits what you value",
+        "Social Security Claiming Advisor (Cumulative SS Income Starting at Age 62)",
+        "Annual Outflow & Expense Breakdown (Spending, Tuition, Healthcare & Taxes)",
+        "Wealth Composition by Age",
+        "Annual Roth Additions by Age (Contributions vs. Conversions)",
+        "Sensitivity Table",
+        "Plan Resilience (Market Simulation)",
+        "Retirement",
+        "Planning tools",
+        "simulator",
+        "optimizerothstandalone"
+      ]
+    },
+    {
       "title": "Design Your Retirement",
       "url": "/Retirement-simulator/Retirement_Gateway.html",
       "desc": "Discover a more intentional way to design retirement with WealthLanding.",
@@ -473,14 +493,14 @@
       "desc": "WealthLanding blog: insights on retirement strategies, market movements, budgeting, travel rewards, and generational wealth planning, organized by topic.",
       "section": "Blogs",
       "keywords": [
+        "Or browse by goal",
+        "Dear Helen and Richard: Ten Money Moves Before December 31",
         "Happy Retirement",
         "Bill Left $6.6 Million. Tom Left $5.8 Million. What Happened?",
         "Will Your Retirement Money Last 30 Years?",
         "Which Retirement Account Should You Spend First?",
         "Travel",
         "The Delay Text on the Way to BWI",
-        "Chart of the Month",
-        "Global Overseas Retirement-Lifestyle & Cost Directory",
         "Blogs"
       ]
     },
@@ -631,12 +651,12 @@
       "keywords": [
         "Budget and Spending",
         "All Budget and Spending articles",
+        "Dear Helen and Richard: Ten Money Moves Before December 31",
         "Credit-Card Delinquency Just Hit Great Recession Levels. Look Closer.",
         "America Got Richer. The Bottom Got Poorer.",
         "Why Employer Health Insurance Costs Are Rising in 2027",
         "Roth Conversions: Compressing Tax Liabilities Pre-Medicare",
         "Navigating Early Retirement ACA Premium Tax Subsidies",
-        "How a Family of 5 Saved $1,210 on Their Disneyland Trip",
         "Money & Lifestyle",
         "Budget and spending articles"
       ]
@@ -659,6 +679,46 @@
         "Retirement case studies",
         "aca",
         "early"
+      ]
+    },
+    {
+      "title": "Australia's Inflation Isn't the World's Worst. It's the Rich…",
+      "url": "/blogs/budget_spending/australia-inflation-rich-world-worst.html",
+      "desc": "A friend told me Australian inflation was crazy — milk 40% more expensive, he said. The numbers say something stranger: nowhere near the world's worst, and…",
+      "section": "Money & Lifestyle",
+      "keywords": [
+        "Australia's Inflation Isn't the World's Worst. It's the Rich World's Worst.",
+        "The household in the middle of it",
+        "1. The ranking: two countries on another planet, then Australia",
+        "The ranking — advanced economies",
+        "The ranking — emerging economies",
+        "Off the scale",
+        "2. What the 4.9% is actually made of",
+        "What is inside Australia's 4.9%",
+        "Money & Lifestyle",
+        "Budget and spending articles",
+        "australia",
+        "inflation"
+      ]
+    },
+    {
+      "title": "Why Did Car Insurance Get So Expensive After COVID",
+      "url": "/blogs/budget_spending/car-insurance-after-covid.html",
+      "desc": "Since January 2019 the government's car-insurance price index is up 49%, versus 34% overall inflation. Why claims got costlier, why insurers lost money then…",
+      "section": "Money & Lifestyle",
+      "keywords": [
+        "1. The jump, in numbers",
+        "2. Cause #1 — Fewer crashes, but each one costs far more",
+        "3. Cause #2 — Injury claims and lawyers",
+        "4. The “are they gouging us?” test",
+        "5. What did not cause it (much)",
+        "6. What people are saying",
+        "7. What to do, tied to what's actually driving your bill",
+        "Illustrative monthly example",
+        "Money & Lifestyle",
+        "Budget and spending articles",
+        "car",
+        "insurance"
       ]
     },
     {
@@ -722,6 +782,46 @@
       ]
     },
     {
+      "title": "Last Christmas Isn't Paid For Yet",
+      "url": "/blogs/budget_spending/last-christmas-isnt-paid-for-yet.html",
+      "desc": "Nearly one in seven Americans is still paying off last Christmas — and this year's holidays are already on the card. 46% of Gen Z delayed or skipped rent to…",
+      "section": "Money & Lifestyle",
+      "keywords": [
+        "Last Christmas Isn't Paid For Yet — and This One's Already on the Card",
+        "The belief I used to hold",
+        "The choice, up close",
+        "1. The trade people are actually making",
+        "What gets cut first",
+        "2. The gradient: the younger you are, the steeper the trade",
+        "The generational gradient",
+        "3. The hangover: last year's debt is still being paid",
+        "Money & Lifestyle",
+        "Budget and spending articles",
+        "last",
+        "christmas"
+      ]
+    },
+    {
+      "title": "One Birthday Short of Murder",
+      "url": "/blogs/budget_spending/one-birthday-short-of-murder.html",
+      "desc": "A 12-year-old is accused of stomping a man to death on the New York subway. The law says he can't be tried for murder — because he was one birthday short of 13.",
+      "section": "Money & Lifestyle",
+      "keywords": [
+        "1. The night on the D train",
+        "2. Two boys, two courts",
+        "Two boys, two courts",
+        "3. The line was drawn by a subway murder",
+        "4. Why twelve?",
+        "5. The world keeps moving the line",
+        "The world can't agree on a number",
+        "The line through history",
+        "Money & Lifestyle",
+        "Budget and spending articles",
+        "one",
+        "birthday"
+      ]
+    },
+    {
       "title": "America Got Richer. The Bottom Got Poorer.",
       "url": "/blogs/budget_spending/richer-on-paper-behind-on-the-bill.html",
       "desc": "The average American family has never been worth more on paper — but the gains went to the top of the pyramid. The bottom quarter's median net worth fell…",
@@ -759,6 +859,26 @@
         "Retirement case studies",
         "roth",
         "conversions"
+      ]
+    },
+    {
+      "title": "Dear Helen and Richard",
+      "url": "/blogs/budget_spending/year-end-money-moves.html",
+      "desc": "A fictional year-end letter from an advisor to clients in their late 50s: the ten moves worth making before December 31, 2026, which ones truly end that…",
+      "section": "Money & Lifestyle",
+      "keywords": [
+        "Dear Helen and Richard: Ten Money Moves Before December 31",
+        "The moves, and what each one is due",
+        "Max out your workplace plan through payroll",
+        "Use up your FSA before it uses you",
+        "Take your required distribution, and consider sending part of it to charity",
+        "Harvest losses in your taxable account, carefully",
+        "If your income is low this year, harvest gains at 0%",
+        "Decide on a Roth conversion this year, not next April",
+        "Money & Lifestyle",
+        "Budget and spending articles",
+        "year",
+        "end"
       ]
     },
     {
@@ -859,6 +979,7 @@
         "Two Acres Looked the Same. Only One Was Two Lots.",
         "The Buyer's Market With No Buyers",
         "The SECURE Act 2.0 & Inherited IRAs: 10-Year Rule Mechanics",
+        "Keep going: Real Estate",
         "Models and market reads",
         "real",
         "estate"
@@ -912,6 +1033,7 @@
       "keywords": [
         "Real Estate Tips articles",
         "Two Acres Looked the Same. Only One Was Two Lots.",
+        "Keep going: Real Estate",
         "Real Estate",
         "Models and market reads",
         "real",
@@ -2174,13 +2296,13 @@
       "section": "Tools",
       "keywords": [
         "Find the Right Calculator",
-        "Plan a Faster Debt Payoff",
-        "See How Savings Could Grow",
-        "Maximize Spending with the Right Card",
-        "Find Your Lowest-Cost Health Plan",
-        "Real Estate vs Index Funds",
-        "Dividend Stock Screener",
-        "Roth Strategy Optimizer",
+        "Find your lowest-cost health plan",
+        "Plan a faster debt payoff",
+        "See how savings could grow",
+        "Maximize spending with the right card",
+        "Compare Roth conversion strategies",
+        "Compare property and stock returns",
+        "Is airline status worth the cost?",
         "Tools"
       ]
     },
