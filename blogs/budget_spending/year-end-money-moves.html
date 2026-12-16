@@ -78,6 +78,47 @@
 .smallrow span{background:#f8faf8;border:1px solid #e5ede7;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;color:#14532d}
 @media(max-width:960px){.checklist{grid-template-columns:1fr}.move .exmath{grid-template-columns:1fr}}
 @media(max-width:620px){.timeline{grid-template-columns:1fr;gap:14px}.timeline:before{display:none}.tl{text-align:left;padding:0 0 0 34px}.tl i{position:absolute;left:0;top:2px;margin:0}.move{padding:20px 18px 16px}.movehead h3{font-size:19px}}
+
+/* At-a-glance summary table (built from the JSON data in #yearend-moves-data) */
+.yetable{margin:34px 0 40px;background:#fff;border:1px solid #dfe7ef;border-radius:22px;padding:24px 24px 18px;box-shadow:0 6px 20px rgba(13,41,70,.045);scroll-margin-top:90px}
+.yt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.yt-head h2{font:800 26px/1.25 "Manrope";margin:0!important;color:#122033}
+.yt-legend{display:flex;flex-wrap:wrap;gap:6px}
+.yt-sub{font-size:13.5px!important;color:#5f7187!important;margin:8px 0 14px!important}
+.ytband{max-width:1180px;margin:0 auto;padding:40px 24px 0}
+.ytband + .layout, .ytband ~ main.layout{padding-top:56px}
+.yt-wrap{overflow:visible}
+table.ytsummary{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.ytsummary th{text-align:left;font:800 10.5px/1.3 "Manrope";letter-spacing:.1em;text-transform:uppercase;color:#14532d;background:#f0fdf4;padding:10px 12px;border-bottom:1px solid #bbf7d0}
+table.ytsummary th:first-child{border-radius:12px 0 0 12px}
+table.ytsummary th:last-child{border-radius:0 12px 12px 0}
+table.ytsummary td{padding:13px 12px;border-bottom:1px solid #e8eef3;vertical-align:top;line-height:1.45;color:#3d5067}
+table.ytsummary tbody tr:last-child td{border-bottom:0}
+table.ytsummary tbody tr:hover td{background:#f8faf8}
+.yt-move{display:flex;gap:10px;align-items:flex-start;min-width:210px}
+.yt-num{flex:0 0 26px;height:26px;border-radius:9px;background:#14532d;color:#ecfdf5;font:800 13px/26px "Manrope";text-align:center}
+.yt-move a{color:#122033;font-weight:700;text-decoration:none}
+.yt-move a:hover{color:#15803d;text-decoration:underline}
+.yt-due{white-space:normal}
+.yt-due .dl{justify-self:start;width:max-content;max-width:100%}
+.yt-due .dl{margin:0 4px 4px 0;font-size:10.5px;padding:4px 9px}
+.yetable .dl.dec{background:#fde68a;border-color:#f59e0b;color:#6b2f06}
+.yetable .dl.plan{background:#e2e8f0;border-color:#94a3b8;color:#1e293b}
+.yetable .dl.apr{background:#bbf7d0;border-color:#22c55e;color:#14532d}
+.yt-key{font-weight:700;color:#14532d!important}
+@media(max-width:860px){
+ table.ytsummary,table.ytsummary tbody,table.ytsummary tr,table.ytsummary td{display:block;width:100%}
+ table.ytsummary thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.ytsummary tr{border:1px solid #dfe7ef;border-radius:16px;padding:12px 14px 6px;margin:0 0 12px;background:#fbfdfb}
+ table.ytsummary td{border-bottom:0;padding:6px 0;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+ table.ytsummary td:before{content:attr(data-label);font:800 10px/1.6 "Manrope";letter-spacing:.09em;text-transform:uppercase;color:#7a899a}
+ table.ytsummary td.yt-move{display:flex;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid #e8eef3}
+ table.ytsummary td.yt-move:before{display:none}
+ table.ytsummary tbody tr:hover td{background:transparent}
+ .yetable{padding:20px 16px 10px}
+ .ytband{padding:28px 16px 0}
+ .yt-head h2{font-size:22px}
+}
 </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -149,6 +190,175 @@
   <div class="floatcard"><small>Days left in 2026</small><strong>16</strong><span>From December 15 to December 31</span></div>
 </div></div></section>
 <div class="summary"><div class="summarygrid"><div class="summaryitem"><small>Ten moves</small><strong>Eight have a <em>Dec 31</em> clock</strong></div><div class="summaryitem"><small>Depends on your plan or state</small><strong>FSA · 529 · withholding</strong></div><div class="summaryitem"><small>Can wait until April 15, 2027</small><strong>IRA and HSA contributions</strong></div></div></div>
+<div class="ytband">
+<!-- wl:yearend-table:start -->
+<section class="yetable" id="at-a-glance" aria-labelledby="at-a-glance-h">
+<div class="yt-head"><h2 id="at-a-glance-h">All ten moves at a glance</h2>
+<div class="yt-legend" aria-label="Deadline colors"><span class="dl dec">Dec 31</span><span class="dl plan">Check your plan or state</span><span class="dl apr">Apr 15, 2027</span></div></div>
+<p class="yt-sub">Select a move to jump to its section. Key numbers are 2026 figures from the IRS.</p>
+<div class="yt-wrap"><table class="ytsummary">
+<thead><tr><th scope="col">Move</th><th scope="col">Deadline</th><th scope="col">Who it&rsquo;s for</th><th scope="col">Key number</th></tr></thead>
+<tbody>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">1</span><a href="#m1">Raise your 401(k) or 403(b) contributions for your last paychecks</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span><span class="dl plan">Payroll cutoff may be sooner</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone with a workplace plan who is under the limit; catch-up at 50+</td><td class="yt-key" data-label="Key number">$24,500 limit; $32,500 at 50+, $35,750 at 60–63</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">2</span><a href="#m2">Spend or schedule the balance in your FSA</a></td><td class="yt-due" data-label="Deadline"><span class="dl plan">Check your plan · usually Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone with a health or dependent care FSA and money left</td><td class="yt-key" data-label="Key number">$680 max carryover; $3,400 health FSA limit</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">3</span><a href="#m3">Take your required distribution, or send part of it to charity</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Age 73+ for RMDs; 70½+ for a charitable distribution (QCD)</td><td class="yt-key" data-label="Key number">25% excise tax if missed; QCD cap $111,000</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">4</span><a href="#m4">Sell losing investments to offset gains (tax-loss harvesting)</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone with a taxable account holding losses</td><td class="yt-key" data-label="Key number">Up to $3,000 of net loss offsets other income</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">5</span><a href="#m5">Sell appreciated investments while gains are taxed at 0%</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Lower-income or semi-retired years, with taxable gains</td><td class="yt-key" data-label="Key number">0% rate up to $98,900 taxable income (joint)</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">6</span><a href="#m6">Complete a Roth conversion if it fits your tax bracket</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone with a traditional IRA or old 401(k) and room in a lower bracket</td><td class="yt-key" data-label="Key number">22% bracket runs to $211,400 taxable income (joint)</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">7</span><a href="#m7">Make charitable gifts, and decide whether to bunch them</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone who gives to charity</td><td class="yt-key" data-label="Key number">$1,000 non-itemizer deduction ($2,000 joint)</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">8</span><a href="#m8">Make your annual gifts, and look at the 529</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31</span><span class="dl plan">529: state deadlines vary</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Grandparents, parents and anyone giving to family</td><td class="yt-key" data-label="Key number">$19,000 gift exclusion per recipient</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">9</span><a href="#m9">Check your withholding and update your W-4</a></td><td class="yt-due" data-label="Deadline"><span class="dl dec">Dec 31 paychecks</span><span class="dl plan">Estimate due Jan 15, 2027</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone with side income, a bonus or a big change this year</td><td class="yt-key" data-label="Key number">Safe harbor: 90% of this year’s tax or 100% of last year’s</td></tr>
+<tr><td class="yt-move" data-label="Move"><span class="yt-num">10</span><a href="#m10">Fund your IRA and HSA for 2026</a></td><td class="yt-due" data-label="Deadline"><span class="dl apr">Apr 15, 2027</span></td><td class="yt-who" data-label="Who it&rsquo;s for">Anyone eligible for an IRA; HSA needs qualifying high-deductible coverage</td><td class="yt-key" data-label="Key number">IRA $7,500 (+$1,100 at 50+); HSA $4,400 / $8,750 family</td></tr>
+</tbody></table></div>
+</section>
+<script type="application/json" id="yearend-moves-data">
+[
+ {
+  "id": "m1",
+  "n": 1,
+  "action": "Raise your 401(k) or 403(b) contributions for your last paychecks",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ],
+   [
+    "plan",
+    "Payroll cutoff may be sooner"
+   ]
+  ],
+  "who": "Anyone with a workplace plan who is under the limit; catch-up at 50+",
+  "key": "$24,500 limit; $32,500 at 50+, $35,750 at 60–63"
+ },
+ {
+  "id": "m2",
+  "n": 2,
+  "action": "Spend or schedule the balance in your FSA",
+  "due": [
+   [
+    "plan",
+    "Check your plan · usually Dec 31"
+   ]
+  ],
+  "who": "Anyone with a health or dependent care FSA and money left",
+  "key": "$680 max carryover; $3,400 health FSA limit"
+ },
+ {
+  "id": "m3",
+  "n": 3,
+  "action": "Take your required distribution, or send part of it to charity",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ]
+  ],
+  "who": "Age 73+ for RMDs; 70½+ for a charitable distribution (QCD)",
+  "key": "25% excise tax if missed; QCD cap $111,000"
+ },
+ {
+  "id": "m4",
+  "n": 4,
+  "action": "Sell losing investments to offset gains (tax-loss harvesting)",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ]
+  ],
+  "who": "Anyone with a taxable account holding losses",
+  "key": "Up to $3,000 of net loss offsets other income"
+ },
+ {
+  "id": "m5",
+  "n": 5,
+  "action": "Sell appreciated investments while gains are taxed at 0%",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ]
+  ],
+  "who": "Lower-income or semi-retired years, with taxable gains",
+  "key": "0% rate up to $98,900 taxable income (joint)"
+ },
+ {
+  "id": "m6",
+  "n": 6,
+  "action": "Complete a Roth conversion if it fits your tax bracket",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ]
+  ],
+  "who": "Anyone with a traditional IRA or old 401(k) and room in a lower bracket",
+  "key": "22% bracket runs to $211,400 taxable income (joint)"
+ },
+ {
+  "id": "m7",
+  "n": 7,
+  "action": "Make charitable gifts, and decide whether to bunch them",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ]
+  ],
+  "who": "Anyone who gives to charity",
+  "key": "$1,000 non-itemizer deduction ($2,000 joint)"
+ },
+ {
+  "id": "m8",
+  "n": 8,
+  "action": "Make your annual gifts, and look at the 529",
+  "due": [
+   [
+    "dec",
+    "Dec 31"
+   ],
+   [
+    "plan",
+    "529: state deadlines vary"
+   ]
+  ],
+  "who": "Grandparents, parents and anyone giving to family",
+  "key": "$19,000 gift exclusion per recipient"
+ },
+ {
+  "id": "m9",
+  "n": 9,
+  "action": "Check your withholding and update your W-4",
+  "due": [
+   [
+    "dec",
+    "Dec 31 paychecks"
+   ],
+   [
+    "plan",
+    "Estimate due Jan 15, 2027"
+   ]
+  ],
+  "who": "Anyone with side income, a bonus or a big change this year",
+  "key": "Safe harbor: 90% of this year’s tax or 100% of last year’s"
+ },
+ {
+  "id": "m10",
+  "n": 10,
+  "action": "Fund your IRA and HSA for 2026",
+  "due": [
+   [
+    "apr",
+    "Apr 15, 2027"
+   ]
+  ],
+  "who": "Anyone eligible for an IRA; HSA needs qualifying high-deductible coverage",
+  "key": "IRA $7,500 (+$1,100 at 50+); HSA $4,400 / $8,750 family"
+ }
+]
+</script>
+<!-- wl:yearend-table:end -->
+</div>
 <main class="layout">
 <article class="story">
 <p class="lead dropcap"><span class="fictional">Fictional example</span> It is December 15, and you have sixteen days. Every year around now I write the same letter to the families I work with, so this year I am writing it for you. Helen Alder is 58 and her husband Richard is 60. They are made up, but their year looks like many we see: two incomes, a taxable account, a new grandchild and a year-end to-do list that keeps getting longer.</p>
